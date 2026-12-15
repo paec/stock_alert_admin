@@ -455,9 +455,9 @@ onMounted(() => {
 **Vue 子元件例子**
 
 Vue 元件的 `v-model` 對父元件而言，
-是透過 `modelValue` prop 接收資料，再透過 `update:modelValue` 事件通知父元件更新。 
-注意，子元件無法改變Props、只能透過emit事件由父改變ref後傳給子，
-如果子元件用DefineModel去接住Model，會產生語法糖，就可在子元件操作改變值 (本質上是建立子元件本地ref，本地ref改變時，emit事件去改變父的ref。
+是透過 `modelValue` prop 接收資料，再透過 `update:modelValue` 事件通知父元件更新。 <br>
+注意，子元件無法改變Props、只能透過emit事件由父改變ref後傳給子， <br>
+如果子元件用DefineModel去接住Model，會產生語法糖，就可在子元件操作改變值 (本質上是建立子元件本地ref，本地ref改變時，emit事件去改變父的ref。 <br>
 (詳細解釋可看下方 9-10章節與總結)
 
 ```html
