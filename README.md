@@ -232,7 +232,9 @@ Error response:
 ### GET /api/add-more
 
 Records that a symbol was additionally purchased today. The symbol is passed as
-a query parameter and is normalized to uppercase.
+a query parameter and is normalized to uppercase. "Today" is the market-local
+date: symbols ending in `.TW` use `Asia/Taipei`, and all other symbols use
+`America/New_York`.
 
 ```text
 /api/add-more?symbol=AAPL
@@ -250,7 +252,7 @@ Calling this endpoint more than once for the same symbol on the same date is
 idempotent.
 
 The endpoint returns a mobile-friendly HTML confirmation page displaying the
-Taiwan date and `您已加碼 AAPL`.
+market-local date and `您已加碼 AAPL`.
 
 ### GET /api/add-more/status
 
@@ -260,8 +262,8 @@ Returns whether the symbol has been additionally purchased today:
 /api/add-more/status?symbol=AAPL
 ```
 
-The response is a JSON boolean: `true` when today's record exists, otherwise
-`false`.
+The response is a JSON boolean: `true` when a record exists for the symbol's
+current market-local date, otherwise `false`.
 
 ## Database file
 

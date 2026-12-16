@@ -103,8 +103,13 @@ def _parse_symbol(value):
     return symbol
 
 
-def _today():
-    return datetime.now(ZoneInfo("Asia/Taipei")).date().isoformat()
+def _market_today(symbol, now=None):
+    # 與 stock_alert_job 的市場判斷一致：.TW 為台股，其餘為美股。
+    # added_date 使用該市場當地日期，避免美股盤中跨台灣午夜後紀錄失效。
+    tz_name = "Asia/Taipei" if symbol.endswith(".TW") else "America/New_York"
+    tz = ZoneInfo(tz_name)
+    current = now.astimezone(tz) if now is not None else datetime.now(tz)
+    return current.date().isoformat()
 
 
 @app.route("/")
@@ -218,7 +223,7 @@ def add_more():
     except ValueError as e:
         return _error_response(str(e))
 
-    today = _today()
+    today = _market_today(symbol)
     conn = get_db()
     try:
         conn.execute(
@@ -252,7 +257,7 @@ def add_more_status():
     try:
         record = conn.execute(
             "SELECT 1 FROM add_more_records WHERE symbol = ? AND added_date = ?",
-            (symbol, _today()),
+            (symbol, _market_today(symbol)),
         ).fetchone()
     finally:
         conn.close()
